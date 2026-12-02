@@ -26,7 +26,8 @@ from ..core.runs import RunCancelled, should_cancel
 from ..core.token_pool import TokenPool
 from ..core.token_budget import TaskTokenBudget, TokenLimitReached
 from ..core.db import get_engine
-from .agents import build_default_registry, build_registry_for_spec, get_agent_spec
+from .agents import build_default_registry, get_agent_spec
+from .skill_route import apply_skill_to_turn
 from .brain import make_brain
 from .checkpoints import get_checkpointer
 from .orchestrator import compose_subtask_text, run_dag
@@ -261,7 +262,9 @@ def build_graph(
 
         def _run(st, upstream=None):
             spec = get_agent_spec(st.agent_type)
-            spec_tools = build_registry_for_spec(spec, base)
+            spec, spec_tools = apply_skill_to_turn(
+                state.get("raw_text") or state.get("text") or "", spec, base
+            )
             brain = make_brain(
                 spec_tools,
                 fallback_answer=f"[{st.agent_type}] 完成 {st.intent}",
@@ -393,7 +396,9 @@ def build_graph(
         agent = state.get("primary_agent", "general")
         # p5.1b：按 AgentSpec 装配（角色提示词 + 工具白名单）；无 key 回落 StubBrain（基线不变）
         spec = get_agent_spec(agent)
-        spec_tools = build_registry_for_spec(spec, tools)
+        spec, spec_tools = apply_skill_to_turn(
+            state.get("raw_text") or state.get("text") or "", spec, tools
+        )
         # p5.2：向流上暴露"当前是谁在回答"（前端 Agent 徽章的数据源）
         emit(emitter.status(agent, "running"))
         _emit_context(state, spec.system_prompt, spec_tools, emitter, emit)

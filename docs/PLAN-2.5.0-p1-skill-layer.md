@@ -32,7 +32,7 @@
   - 断言：`enabled: false` 的 skill 不进注册表
 - 实现：打通 `app/skills/registry.py` 的目录扫描 + yaml 解析（骨架已在，补齐即可）
 
-### T2 路由挂载点（红→绿，本迭代核心）
+### T2 路由挂载点（红→绿，本迭代核心）✅
 
 - 写 `test_route_hit_injects_skill_prompt_and_narrows_tools`
   - 红：命中 `doc_writing` 的 trigger（如用户输入含「生成报告」）时，该轮
