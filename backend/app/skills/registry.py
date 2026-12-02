@@ -43,9 +43,10 @@ def _resolve_skills_dir() -> Path:
 
 
 def load_skill_specs() -> dict[str, SkillSpec]:
-    """扫描 skills 目录，每个含 spec.yaml 的子目录即一个 skill。
+    """扫描 skills 目录，每个含 spec.yaml 且 enabled 的子目录即一个 skill。
 
-    坏 spec 不炸整个注册表：单个解析失败只跳过它并记 warning（fail-closed 的子集表现）。
+    坏 spec 不炸整个注册表：单个解析失败只跳过它并记 warning。
+    enabled 缺省或显式 false 的 skill 不进注册表（fail-closed）。
     """
     root = _resolve_skills_dir()
     specs: dict[str, SkillSpec] = {}
@@ -70,12 +71,20 @@ def load_skill_specs() -> dict[str, SkillSpec]:
         if not spec.name:
             logger.warning("skill %s 缺少 name，跳过", child.name)
             continue
+        if not spec.enabled:
+            logger.debug("跳过 %s：enabled=false，不进注册表", spec.name)
+            continue
         specs[spec.name] = spec
     return specs
 
 
 class SkillRegistry:
     """skill 查询与工具裁剪。只读视图，不负责执行。"""
+
+    @classmethod
+    def load(cls) -> SkillRegistry:
+        """从磁盘加载一次（不缓存）：只收录 enabled 的 skill。"""
+        return load_skill_registry()
 
     def __init__(self, specs: dict[str, SkillSpec] | None = None) -> None:
         self._skills: dict[str, SkillSpec] = dict(specs or {})

@@ -24,7 +24,7 @@
 
 ## 任务清单（按序执行，红→绿逐条）
 
-### T1 键集与加载（红→绿）
+### T1 键集与加载（红→绿）✅
 
 - 写 `tests/test_skill_layer.py::test_registry_loads_enabled_skills`
   - 红：`SkillRegistry.load()` 当前无人调用、返回为空
