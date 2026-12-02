@@ -43,7 +43,7 @@
 - 写 `test_unknown_tool_in_skill_is_skipped`
   - skill 声明了未注册的工具名 → 跳过 + `logger.warning`，不抛异常
 
-### T3 隔离验证（变异）
+### T3 隔离验证（变异）✅
 
 - 变异：注释掉挂载点 import → T2 三条测试必须全红（证明测试真的锁住了行为）→ 恢复
 - 回归：`../.venv_test/bin/python -m pytest`（全量）——除既有已知失败外不得新增
