@@ -54,7 +54,7 @@
 - 验收：不重启改代码的前提下，重启 backend 后该 skill 生效
 - 这是「扩展方式升级」的最终证明
 
-### T5 收口（文档与回归 ✅，tag 待确认）
+### T5 收口 ✅
 
 - 全量回归对照（基线 commit 上跑同一套，比对失败清单——只看「不新增」）
 - 迭代文档 `docs/v2.5.0-p1-skill-layer.md` + RELEASES/CHANGELOG 条目 + `.env PROJECT_VERSION=2.5.0-p1`

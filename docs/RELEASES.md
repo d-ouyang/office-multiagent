@@ -15,7 +15,7 @@
 
 **一句话**：命中 skill 的这一轮会收窄工具并带上 skill 提示词。新业务 skill 只加 `spec.yaml` 和 `prompt.md`。
 
-tag `v2.5.0-p1.1` 尚未打出。打 tag 后，侧栏版本由 `git describe` 注入，不手改 `frontend/src/version.ts`。
+tag `v2.5.0-p1.1`。侧栏版本由 `git describe` 注入，不手改 `frontend/src/version.ts`。
 
 ### 产品改动
 
