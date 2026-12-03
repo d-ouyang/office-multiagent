@@ -48,7 +48,7 @@
 - 变异：注释掉挂载点 import → T2 三条测试必须全红（证明测试真的锁住了行为）→ 恢复
 - 回归：`../.venv_test/bin/python -m pytest`（全量）——除既有已知失败外不得新增
 
-### T4 真实验证（第二个 skill）
+### T4 真实验证（第二个 skill）✅
 
 - 手写一个新业务 skill（例：`chart_analysis`：trigger「画个图/对比图」，tools `[render_chart, clean_table]`），**只写 yaml+md，不改 Python**
 - 验收：不重启改代码的前提下，重启 backend 后该 skill 生效

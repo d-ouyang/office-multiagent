@@ -124,3 +124,24 @@ def test_unknown_tool_in_skill_is_skipped(tmp_path, monkeypatch, caplog):
         rec.levelno >= logging.WARNING and "no_such_tool" in rec.message
         for rec in caplog.records
     )
+
+
+def test_chart_analysis_skill_activates_from_declaration_only():
+    """第二个业务 skill 只靠 spec.yaml + prompt.md 进入本轮路由。"""
+    skill = SkillRegistry.load().get("chart_analysis")
+    assert skill is not None
+    assert list(skill.tools) == ["render_chart", "clean_table"]
+    keywords = {kw for trigger in skill.triggers for kw in trigger.keywords}
+    assert "画个图" in keywords
+    assert "对比图" in keywords
+    assert "只画已经拿到的数据" in skill.prompt
+
+    names = ["render_chart", "clean_table", "write_document", "db_query"]
+    spec, base = _agent_with_tools(names)
+    for text in ("帮我画个图", "做一张对比图"):
+        turned, tools = apply_skill_to_turn(text, spec, base)
+        assert turned.tools == ["render_chart", "clean_table"]
+        assert tools.names() == ["clean_table", "render_chart"]
+        assert turned.system_prompt.startswith(skill.prompt)
+        assert spec.tools == names
+        assert spec.system_prompt == "你负责出报告。"

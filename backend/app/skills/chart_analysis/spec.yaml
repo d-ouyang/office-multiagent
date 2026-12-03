@@ -1,0 +1,27 @@
+# =====================================================================
+# chart_analysis：图表分析能力包
+#
+# 只做声明。画图和清洗仍由已注册的 render_chart / clean_table 执行。
+# =====================================================================
+
+name: chart_analysis
+title: 图表分析
+description: 把已经得到的表或对比结果画成图
+
+triggers:
+  - keywords: ["画个图", "对比图"]
+
+tools:
+  - render_chart
+  - clean_table
+
+model_preference: ""
+
+memory:
+  session_read: true
+  user_longterm: false
+  semantic_search: false
+
+fallback: general
+
+enabled: true
