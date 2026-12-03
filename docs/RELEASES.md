@@ -9,6 +9,30 @@
 
 ---
 
+## v2.5.0-p1 — Skill 层接线（2026-12-03）
+
+分支 `master`（接 v2.4.5）。基线 `0c6ce66` 为 **658 passed / 3 skipped**，当前 **663 passed / 3 skipped**，失败清单都是空的。详见 `docs/v2.5.0-p1-skill-layer.md`。
+
+**一句话**：命中 skill 的这一轮会收窄工具并带上 skill 提示词。新业务 skill 只加 `spec.yaml` 和 `prompt.md`。
+
+tag `v2.5.0-p1.1` 尚未打出。打 tag 后，侧栏版本由 `git describe` 注入，不手改 `frontend/src/version.ts`。
+
+### 产品改动
+
+| 改动 | 内容 |
+| ---- | ---- |
+| 只加载启用的 skill | `enabled` 缺省或 false 的目录不进注册表 |
+| 本轮临时收窄 | 工具 = Agent 白名单 ∩ skill 声明 ∩ 已注册工具；`prompt.md` 接到系统提示词前。`agents.yaml` 不改 |
+| 未注册工具 | warning 后跳过，不抛异常 |
+| `chart_analysis` | 触发「画个图 / 对比图」，工具 `render_chart`、`clean_table` |
+
+### 部署
+
+- 无迁移、无新增必填环境变量。本地 `.env` 的 `PROJECT_VERSION=2.5.0-p1` 不进仓库，运行时版本仍是 `APP_VERSION`。
+- 镜像构建时复制 `app/`。容器要带上新 skill，需要重新构建，只重启旧容器不够。
+
+---
+
 ## v2.4.5 — 待确认收敛 / 流式心跳 / 首 token 超时（2026-11-23）
 
 分支 `master`（接 v2.4.4），后端 **658 passed / 3 skipped**，前端 **144 passed**。
